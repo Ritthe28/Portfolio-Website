@@ -1,23 +1,28 @@
-import React from 'react'
-import Cognifyz from "../../assets/Cognifyz.png"
-import codesoft from "../../assets/Codesoft.png"
+import React from 'react';
+import Cognifyz from "../../assets/Cognifyz.png";
+import codesoft from "../../assets/Codesoft.png";
+
 const WorkedWith = () => {
   return (
-    <div className='min-w-[100vw] h-[100px] X bg-slate-600 flex'>
-       <span className=' mt-0 p-1 text-white underline text-xl ml-3 max-w-fit'>Worked With</span>
+    <div className='w-full bg-slate-600 flex items-center justify-between px-4 py-2'>
+      {/* Heading */}
+      <h2 className='text-white underline text-xl'>Worked With</h2>
 
-   <span className='h-[100%] w-[90%] mr-0 flex justify-end mb-0'>
-    <span className='mx-1'>
-        
-<img src={Cognifyz} className='h-[80%] rounded-2xl mr-[0px] mt-[10px] '  alt="" />
-   </span>
-        
-      <span className='mr-[4px]'><img src={codesoft} className='h-[80%] rounded-2xl mr-[0px] mt-[10px] '  alt="" />
-      </span>
-      
-    </span>
+      {/* Logos */}
+      <div className='flex gap-4'>
+        <img
+          src={Cognifyz}
+          className='h-[60px] rounded-xl object-contain bg-white p-1'
+          alt="Cognifyz"
+        />
+        <img
+          src={codesoft}
+          className='h-[60px] rounded-xl object-contain bg-white p-1'
+          alt="Codesoft"
+        />
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default WorkedWith
+export default WorkedWith;
