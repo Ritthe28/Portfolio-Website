@@ -6,7 +6,9 @@ try {
 } catch (error) {
   if (error.code !== 'ENOENT') throw error
 }
-
+app.get("/",(req,res)=>{
+  res.send("Deployement is working fine")
+})
 const port = Number(process.env.PORT || 3001)
 const host = process.env.HOST || '127.0.0.1'
 
