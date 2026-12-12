@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci --prefix client",
+  "buildCommand": "npm run build",
+  "outputDirectory": "client/dist",
+  "functions": {
+    "api/portfolio.js": { "installCommand": "npm ci --prefix server --omit=dev" }
+  },
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/api/:endpoint*", "destination": "/api/portfolio?endpoint=:endpoint*" },
+    { "source": "/admin", "destination": "/index.html" }
+  ],
+  "headers": [{ "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+}

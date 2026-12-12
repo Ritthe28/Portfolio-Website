@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Manrope", sans-serif;
+  --color-paper: #faf9f6;
+  --color-ink: #181c2b;
+  --color-muted: #575d6d;
+  --color-line: #e3e3e1;
+  --color-pine: #456244;
+  --color-accent: #c7efa9;
+}
+
+@layer base {
+  html {
+    @apply motion-safe:scroll-smooth;
+  }
+
+  body {
+    @apply min-w-[280px] bg-paper font-sans text-ink;
+  }
+
+  h1, h2, h3 {
+    @apply font-display font-extrabold;
+  }
+
+  h1, h2, h3, p {
+    @apply wrap-anywhere;
+  }
+
+  section[id] {
+    @apply scroll-mt-20;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-4 outline-pine;
+  }
+
+  label {
+    @apply block min-w-0 text-sm font-semibold;
+  }
+
+  label :is(input, textarea, select):not([type="checkbox"]) {
+    @apply mt-1 block min-h-10 w-full min-w-0 rounded-lg border border-line bg-white px-2.5 py-2 font-normal text-ink;
+  }
+}
+
+@layer components {
+  .page-width {
+    @apply mx-auto w-[calc(100%-30px)] max-w-280 sm:w-[calc(100%-48px)];
+  }
+
+  .site-header {
+    @apply sticky top-0 z-10 border-b border-line bg-paper/95 backdrop-blur;
+  }
+
+  .brand {
+    @apply flex items-center gap-2.5 font-display font-extrabold whitespace-nowrap;
+  }
+
+  .brand-mark {
+    @apply grid size-9.5 shrink-0 place-items-center rounded-xl bg-accent text-sm;
+  }
+
+  .eyebrow {
+    @apply mb-3 flex items-center gap-2 text-xs font-bold tracking-widest text-pine uppercase;
+  }
+
+  .button {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2 text-sm font-bold disabled:cursor-wait disabled:opacity-55;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-ink hover:bg-[#b5e491];
+  }
+
+  .btn-secondary {
+    @apply border-line bg-white/60 hover:bg-[#edf1e9];
+  }
+}

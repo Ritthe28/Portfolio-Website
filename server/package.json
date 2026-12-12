@@ -1,0 +1,28 @@
+{
+  "name": "rohit-portfolio-server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "lint": "eslint .",
+    "admin:credentials": "node scripts/admin-credentials.js"
+  },
+  "dependencies": {
+    "cloudinary": "^2.11.0",
+    "express": "^5.3.0",
+    "file-type": "^22.3.0",
+    "mongoose": "^9.13.3",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "eslint": "^9.13.0",
+    "globals": "^15.11.0",
+    "nodemon": "^3.1.14"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
