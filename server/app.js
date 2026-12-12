@@ -9,6 +9,7 @@ app.use((_req, res, next) => {
   next()
 })
 app.use(express.json({ limit: '16kb' }))
+app.get('/', (_req, res) => res.send('Deployment is working fine'))
 app.use('/api', portfolioRoutes)
 app.use((_req, res) => res.status(404).json({ message: 'API endpoint not found.' }))
 app.use((error, _req, res, next) => {
