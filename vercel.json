@@ -1,11 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "installCommand": "npm ci --prefix client",
-  "buildCommand": "npm run build",
+  "installCommand": "cd client && npm ci",
+  "buildCommand": "cd client && npm run build",
   "outputDirectory": "client/dist",
   "functions": {
-    "api/portfolio.js": { "installCommand": "npm ci --prefix server --omit=dev" }
+    "api/portfolio.js": { "installCommand": "cd server && npm ci --omit=dev" }
   },
   "trailingSlash": false,
   "rewrites": [
