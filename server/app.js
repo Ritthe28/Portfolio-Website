@@ -25,6 +25,9 @@ app.use((error, _req, res, next) => {
     return res.status(409).json({ message: 'This entry changed. Reload the dashboard and reapply your edits.' })
   }
   console.error('Portfolio API request failed', error.name, error.code ?? '')
+  if (error.code === 'EBADNAME') {
+    return res.status(503).json({ message: 'The backend could not look up the MongoDB host. Check the cluster hostname in MONGODB_URI.' })
+  }
   res.status(500).json({ message: 'The portfolio service could not complete this request. Try again.' })
 })
 

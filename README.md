@@ -47,6 +47,8 @@ The first request for portfolio entries imports the existing projects, work expe
 
 If you host the frontend and backend separately in production, configure the frontend host to rewrite `/api/:path*` to `https://your-backend.example.com/api/:path*`. The frontend host also needs to serve `index.html` for `/admin`. [Vercel external rewrites](https://vercel.com/docs/routing/rewrites#rewrites-to-external-origins)
 
+For a backend-only Vercel project, set **Settings → Build and Deployment → Root Directory** to `server`. Disable any custom Build Command and Output Directory overrides. `server/vercel.json` selects Express and installs from `server/package-lock.json`. Set the three backend environment variables on that project. After deployment, check `https://your-backend.example.com/api/entries` and use the backend's base URL in `client/.env`. [Express on Vercel](https://vercel.com/docs/frameworks/backend/express) · [Vercel root directory](https://vercel.com/docs/builds/configure-a-build#root-directory)
+
 ## Code layout
 
 - `client/src/component/` renders the public sections. `client/src/admin/` contains the sign-in, dashboard, and editor. Both use Tailwind CSS.

@@ -14,8 +14,11 @@ function cookieOptions() {
 }
 
 export function requireAdminConfig(_req, _res, next) {
-  if (!process.env.MONGODB_URI || !passwordHashPattern.test(process.env.ADMIN_PASSWORD_HASH ?? '')) {
-    throw new HttpError(503, 'Admin access has not been configured yet.')
+  if (!process.env.MONGODB_URI) {
+    throw new HttpError(503, 'Admin access requires MONGODB_URI on the backend.')
+  }
+  if (!passwordHashPattern.test(process.env.ADMIN_PASSWORD_HASH ?? '')) {
+    throw new HttpError(503, 'Admin access requires a valid ADMIN_PASSWORD_HASH on the backend.')
   }
   next()
 }

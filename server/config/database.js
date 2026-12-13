@@ -6,13 +6,19 @@ let connection
 let starterImport
 
 export function connectDatabase() {
-  connection ??= mongoose.connect(process.env.MONGODB_URI, {
-    serverSelectionTimeoutMS: 5000,
-    maxPoolSize: 5,
-  }).catch((error) => {
-    connection = undefined
-    throw error
-  })
+  if (!connection) {
+    console.info('Connecting to MongoDB')
+    connection = mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 5000,
+      maxPoolSize: 5,
+    }).then((database) => {
+      console.info('Connected to MongoDB')
+      return database
+    }).catch((error) => {
+      connection = undefined
+      throw error
+    })
+  }
   return connection
 }
 
